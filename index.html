@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLEE X TANK — Panel</title>
+<style>
+:root{color-scheme:dark;--pink:#ff22e8;--purple:#9d35ff;--white:#f7f4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050307;color:var(--white);font-family:Arial,sans-serif;display:grid;place-items:center;padding:22px}
+.wrap{width:min(980px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid #a83cbd;border-radius:18px;padding:26px;background:radial-gradient(ellipse at 50% 15%,#351039 0,#100813 42%,#050307 80%);box-shadow:0 0 22px #b51cff55,inset 0 0 20px #a91bff22}
+.login{border-color:#ddd;box-shadow:0 0 18px #fff5,inset 0 0 20px #fff1}
+.brand{text-align:center;margin:12px 0 26px}.logo{font-size:66px;filter:drop-shadow(0 0 12px var(--pink))}.brand h1{font-size:clamp(25px,4vw,38px);font-style:italic;margin:5px 0;text-shadow:0 0 12px var(--pink)}
+.field{width:100%;padding:15px 16px;margin:9px 0;border:1px solid #eee;border-radius:28px;background:#09070b;color:white;font-size:16px;outline:none}.field:focus{box-shadow:0 0 12px #fff}
+button{cursor:pointer;color:white;font-weight:bold;border:1px solid var(--pink);background:#16091b;border-radius:28px;padding:13px 20px;box-shadow:0 0 12px #e51be966}
+button:hover{background:#48114f}.primary{width:100%;margin:14px 0;font-size:18px}.hint{color:#c9b9d0;font-size:13px;text-align:center}.error{color:#ff7777;min-height:18px;text-align:center}
+#dashboard{display:none}.top{display:flex;justify-content:space-between;align-items:center}.top button{padding:8px 13px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:28px 0}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold}
+.switch{appearance:none;width:48px;height:26px;border-radius:20px;background:#514653;position:relative;transition:.2s;flex:none}
+.switch:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.switch:checked{background:linear-gradient(90deg,var(--purple),var(--pink));box-shadow:0 0 10px var(--pink)}
+.switch:checked:before{transform:translateX(22px)}
+label.range{display:block;color:#7d8cff;font-weight:bold;margin:22px 0 8px}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.status{display:flex;justify-content:space-between;align-items:center;margin:20px 0;color:#ddd}
+#statusText{color:#46ff83;font-weight:bold}
+.actions{display:flex;gap:10px}.actions button{flex:1}
+@media(max-width:720px){.wrap{grid-template-columns:1fr}.panel{padding:22px}.settings{gap:16px 8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="panel login" id="loginPanel">
+  <div class="brand"><div class="logo">🐺</div><h1>DLEE X TANK</h1></div>
+  <form id="loginForm">
+    <input class="field" id="username" autocomplete="username" placeholder="Tên đăng nhập" required>
+    <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" required>
+    <button class="primary" type="submit">ĐĂNG NHẬP</button>
+  </form>
+  <div class="error" id="error"></div>
+  <p class="hint">Tài khoản demo: <b>DleeTank</b> · Mật khẩu: <b>12345678</b></p>
+</section>
+<section class="panel" id="dashboard">
+  <div class="top"><button id="homeBtn" aria-label="Trang chủ">⌂</button><button id="logoutBtn">Đăng xuất</button></div>
+  <div class="brand"><div class="logo">🐂</div><h1>TANK REGEDIT</h1></div>
+  <div class="settings">
+    <div class="setting">Regedit <input class="switch" type="checkbox" aria-label="Regedit"></div>
+    <div class="setting">Optimize <input class="switch" type="checkbox" aria-label="Optimize"></div>
+    <div class="setting">Tối Ưu <input class="switch" type="checkbox" aria-label="Tối ưu"></div>
+    <div class="setting">Lock Fps <input class="switch" type="checkbox" aria-label="Lock FPS"></div>
+    <div class="setting">Aimlock <input class="switch" type="checkbox" aria-label="Aimlock"></div>
+    <div class="setting">Uziilock <input class="switch" type="checkbox" aria-label="Uziilock"></div>
+  </div>
+  <label class="range" for="sensitivity">Smooth Sensitivity: <span id="rangeValue">50</span>%</label>
+  <input id="sensitivity" type="range" min="0" max="100" value="50">
+  <div class="status"><span>● Trạng thái: <b id="statusText">Sẵn sàng</b></span><span id="clock"></span></div>
+  <div class="actions"><button id="startBtn">BẮT ĐẦU</button><button id="resetBtn">ĐẶT LẠI</button></div>
+  <p class="hint">Các công tắc và thanh trượt hoạt động trong giao diện này; chúng không thay đổi trò chơi hoặc thiết bị.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if($('username').value.trim()==='DleeTank' && $('password').value==='12345678'){
+  $('loginPanel').style.display='none';$('dashboard').style.display='block';$('error').textContent='';
+ }else{$('error').textContent='Sai tên đăng nhập hoặc mật khẩu.'}
+});
+$('logoutBtn').onclick=()=>{$('dashboard').style.display='none';$('loginPanel').style.display='block';$('password').value=''};
+$('sensitivity').oninput=e=>$('rangeValue').textContent=e.target.value;
+$('startBtn').onclick=()=>{$('statusText').textContent='Đang chạy';$('statusText').style.color='#46ff83'};
+$('resetBtn').onclick=()=>{document.querySelectorAll('.switch').forEach(x=>x.checked=false);$('sensitivity').value=50;$('rangeValue').textContent='50';$('statusText').textContent='Sẵn sàng'};
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
